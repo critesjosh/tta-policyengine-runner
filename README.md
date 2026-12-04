@@ -14,6 +14,7 @@ trusted caller. Give it no storage credentials or external network access.
 
 - `GET /health` returns the engine identity once PolicyEngine has loaded.
 - `POST /calculate` accepts JSON with `situation` (object), `year` (integer), and `variables` (list of names).
+  The requested year is the default period for values without an explicit period.
   It returns `{"engine": {"us": "...", "core": "...", "fingerprint": "..."}, "values": {...}}`.
 
 Run tests with `uv run --locked pytest`. This source is licensed under AGPL-3.0-only.

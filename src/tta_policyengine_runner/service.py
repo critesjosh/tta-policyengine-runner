@@ -40,7 +40,7 @@ def engine_identity() -> dict[str, str]:
 
 
 def calculate_values(simulation, situation: dict, year: int, variables: list[str]) -> dict[str, float]:
-    sim = simulation(situation=situation)
+    sim = simulation(situation=situation, default_input_period=str(year))
     values = {var: float(sim.calculate(var, year).sum()) for var in variables}
     if not all(math.isfinite(value) for value in values.values()):
         raise ValueError("Engine returned a non-finite value.")
