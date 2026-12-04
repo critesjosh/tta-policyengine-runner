@@ -1,0 +1,21 @@
+[project]
+name = "tta-policyengine-runner"
+version = "0.1.0"
+description = "Internal HTTP calculation service for PolicyEngine-US"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = "AGPL-3.0-only"
+license-files = ["LICENSE"]
+dependencies = [
+    "policyengine-us==2.93.2",
+    "policyengine-core==3.34.3",
+    "starlette==1.10.0",
+    "uvicorn==0.54.0",
+]
+
+[dependency-groups]
+dev = ["httpx==0.28.1", "pytest==9.2.0"]
+
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
